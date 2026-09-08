@@ -274,7 +274,7 @@ export function ServiceDetailPage({
             />
           </div>
 
-          <div className="mt-0 space-y-12 pb-12 md:mt-[112px] md:space-y-16 md:pb-16">
+          <div className="mt-0 flex flex-col pb-12 md:mt-[112px] md:pb-16">
             <section className="space-y-3">
               <h2 className="text-xl font-semibold">Descripción</h2>
               <div className="flex flex-col gap-8 md:flex-row md:items-start">
@@ -304,57 +304,63 @@ export function ServiceDetailPage({
             </section>
 
             {service.offeringItems.length > 0 ? (
-              <section className="space-y-4">
-                <h2 className="text-xl font-semibold">Servicios</h2>
-                <ul className="max-w-2xl list-disc space-y-2 pl-5 text-white/85">
-                  {service.offeringItems.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
+              <>
+                <hr className="my-12 w-full border-0 border-t border-border md:my-16" />
+                <section className="space-y-4">
+                  <h2 className="text-xl font-semibold">Servicios</h2>
+                  <ul className="max-w-2xl list-disc space-y-2 pl-5 text-white/85">
+                    {service.offeringItems.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              </>
             ) : null}
 
             {service.reviews.length > 0 ? (
-              <section className="space-y-4">
-                <h2 className="text-xl font-semibold">Valoraciones de clientes</h2>
-                <ul className="space-y-3">
-                  {service.reviews.map((review) => (
-                    <li
-                      key={review.id}
-                      className="flex items-start gap-4 rounded-2xl bg-white/5 p-4 md:p-5"
-                    >
-                      <div className="size-11 shrink-0 overflow-hidden rounded-full bg-white/10">
-                        {review.avatarUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={review.avatarUrl}
-                            alt=""
-                            className="size-full object-cover"
-                          />
-                        ) : (
-                          <div className="flex size-full items-center justify-center text-sm font-medium text-white/70">
-                            {review.authorName.slice(0, 1)}
+              <>
+                <hr className="my-12 w-full border-0 border-t border-border md:my-16" />
+                <section className="space-y-4">
+                  <h2 className="text-xl font-semibold">Valoraciones de clientes</h2>
+                  <ul className="space-y-3">
+                    {service.reviews.map((review) => (
+                      <li
+                        key={review.id}
+                        className="flex items-start gap-4 rounded-2xl bg-white/5 p-4 md:p-5"
+                      >
+                        <div className="size-11 shrink-0 overflow-hidden rounded-full bg-white/10">
+                          {review.avatarUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={review.avatarUrl}
+                              alt=""
+                              className="size-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex size-full items-center justify-center text-sm font-medium text-white/70">
+                              {review.authorName.slice(0, 1)}
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-4">
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <p className="font-medium">{review.authorName}</p>
+                            <p className="text-sm leading-relaxed text-white/80">
+                              {review.body}
+                            </p>
                           </div>
-                        )}
-                      </div>
-                      <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-4">
-                        <div className="min-w-0 flex-1 space-y-1">
-                          <p className="font-medium">{review.authorName}</p>
-                          <p className="text-sm leading-relaxed text-white/80">
-                            {review.body}
-                          </p>
+                          <div className="flex shrink-0 flex-row items-center gap-2 md:flex-col md:items-center md:gap-1 md:self-center">
+                            <span className="text-lg font-semibold leading-none">
+                              {review.rating}
+                            </span>
+                            <Stars rating={review.rating} />
+                          </div>
                         </div>
-                        <div className="flex shrink-0 flex-row items-center gap-2 md:flex-col md:items-center md:gap-1 md:self-center">
-                          <span className="text-lg font-semibold leading-none">
-                            {review.rating}
-                          </span>
-                          <Stars rating={review.rating} />
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </>
             ) : null}
           </div>
         </div>

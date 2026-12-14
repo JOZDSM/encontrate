@@ -313,105 +313,66 @@ const ALL_SERVICES: ServiceOffering[] = [
 /** All distinct offerings — same pool as category rows, for the top row. */
 export const MOCK_RECENT_SERVICES: ServiceOffering[] = ALL_SERVICES;
 
-/** Ensure each catalog row has enough tiles to scroll past the right edge. */
-function padCategoryItems(
-  items: ServiceOffering[],
-  minCount = 6,
-): ServiceOffering[] {
-  if (items.length === 0) return items;
-  const padded = [...items];
-  let n = 0;
-  while (padded.length < minCount) {
-    const source = items[n % items.length]!;
-    padded.push({
-      ...source,
-      id: `${source.id}-pad-${padded.length}`,
-    });
-    n += 1;
-  }
-  return padded;
-}
-
 export const MOCK_CATEGORY_ROWS: CuratedCollection[] = [
   {
     id: "wellness",
     title: "Wellness",
     slug: "wellness",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Wellness"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Wellness"),
   },
   {
     id: "hogar",
     title: "Ayuda en el hogar",
     slug: "ayuda-en-el-hogar",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Ayuda en el hogar"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Ayuda en el hogar"),
   },
   {
     id: "belleza",
     title: "Belleza",
     slug: "belleza",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Belleza"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Belleza"),
   },
   {
     id: "gastro",
     title: "Gastronomía",
     slug: "gastronomia",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Gastronomía"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Gastronomía"),
   },
   {
     id: "fitness",
     title: "Fitness",
     slug: "fitness",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Fitness"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Fitness"),
   },
   {
     id: "educacion",
     title: "Educación",
     slug: "educacion",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Educación"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Educación"),
   },
   {
     id: "reparaciones",
     title: "Reparaciones",
     slug: "reparaciones",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Reparaciones"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Reparaciones"),
   },
   {
     id: "mascotas",
     title: "Mascotas",
     slug: "mascotas",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Mascotas"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Mascotas"),
   },
   {
     id: "eventos",
     title: "Eventos",
     slug: "eventos",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Eventos"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Eventos"),
   },
   {
     id: "mudanza",
     title: "Mudanza",
     slug: "mudanza",
-    items: padCategoryItems(
-      ALL_SERVICES.filter((s) => s.category === "Mudanza"),
-    ),
+    items: ALL_SERVICES.filter((s) => s.category === "Mudanza"),
   },
 ];
 

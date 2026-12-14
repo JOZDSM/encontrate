@@ -115,7 +115,7 @@ export async function getCatalogRows(): Promise<{
         id: row.id,
         title: row.name,
         slug: row.slug,
-        items: padCategoryItems(items),
+        items,
       };
     })
     .filter((row): row is CuratedCollection => row !== null);
@@ -127,27 +127,9 @@ export async function getCatalogRows(): Promise<{
       id: name.toLowerCase().replace(/\s+/g, "-"),
       title: name,
       slug: name.toLowerCase().replace(/\s+/g, "-"),
-      items: padCategoryItems(items),
+      items,
     });
   }
 
   return { recent, categories };
-}
-
-function padCategoryItems(
-  items: ServiceOffering[],
-  minCount = 6,
-): ServiceOffering[] {
-  if (items.length === 0) return items;
-  const padded = [...items];
-  let n = 0;
-  while (padded.length < minCount) {
-    const source = items[n % items.length]!;
-    padded.push({
-      ...source,
-      id: `${source.id}-pad-${padded.length}`,
-    });
-    n += 1;
-  }
-  return padded;
 }

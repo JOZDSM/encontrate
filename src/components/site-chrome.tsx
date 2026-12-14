@@ -6,14 +6,14 @@ import { HomeCatalogNavbar } from "@/components/home-catalog-navbar";
 import { HomeNavbar } from "@/components/home-navbar";
 import { RotatingSiteBackground } from "@/components/rotating-site-background";
 import { SupportEncontrateBanner } from "@/components/support-encontrate-banner";
-import { isPublicListingDetailPath } from "@/lib/listing-route";
+import { usesPlainSiteBackground } from "@/lib/listing-route";
 import { isServicesCatalogSurface } from "@/lib/service-slug";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const catalogSurface = isServicesCatalogSurface(pathname);
   const plainBackground =
-    isPublicListingDetailPath(pathname) || catalogSurface;
+    usesPlainSiteBackground(pathname) || catalogSurface;
 
   const chrome = (
     <RotatingSiteBackground isHome={catalogSurface} disabled={plainBackground}>

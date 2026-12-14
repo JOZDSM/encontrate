@@ -16,18 +16,18 @@ export function MisCosasMobileBreadcrumb() {
     >
       <Link
         href="/mis-cosas"
-        aria-label="Volver al panel"
+        aria-label="Volver a Mis cosas"
         className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-foreground/10"
       >
         <ChevronLeft className="size-4" aria-hidden />
       </Link>
       <ol className="flex items-center gap-2 text-sm">
-        <li className="text-muted-foreground">Panel</li>
+        <li className="text-muted-foreground">Mis cosas</li>
         <li aria-hidden className="text-muted-foreground">
           <ChevronRight className="size-4" />
         </li>
         <li aria-current="page" className="text-foreground">
-          {active?.label ?? "Panel"}
+          {active?.label ?? "Mis cosas"}
         </li>
       </ol>
     </nav>

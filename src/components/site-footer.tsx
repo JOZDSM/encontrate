@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HOME_PAGE_GUTTER_CLASS } from "@/lib/home-catalog-layout";
-import { isPublicListingDetailPath } from "@/lib/listing-route";
+import { usesPlainSiteBackground } from "@/lib/listing-route";
 import { isServicesCatalogSurface } from "@/lib/service-slug";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +11,7 @@ export function SiteFooter() {
   const pathname = usePathname();
   const catalogSurface = isServicesCatalogSurface(pathname);
   const plainBackground =
-    isPublicListingDetailPath(pathname) || catalogSurface;
+    usesPlainSiteBackground(pathname) || catalogSurface;
   const isMisCosas = Boolean(pathname && pathname.startsWith("/mis-cosas"));
 
   return (

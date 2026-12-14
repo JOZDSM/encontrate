@@ -138,7 +138,7 @@ export async function confirmBooking(
       to: booking.guest.email,
       subject: `Reserva confirmada: ${booking.listing.title}`,
       html: `<p>Tu reserva en <strong>${booking.listing.title}</strong> fue <strong>confirmada</strong>.</p>
-        <p>Vas a poder ver la dirección completa en tu panel si el anfitrión la indicó.</p>
+        <p>Vas a poder ver la dirección completa en Mis cosas si el anfitrión la indicó.</p>
         <p><a href="${process.env.NEXT_PUBLIC_APP_URL ?? ""}/mis-cosas/mensajes">Ver mensajes</a></p>`,
     });
   }

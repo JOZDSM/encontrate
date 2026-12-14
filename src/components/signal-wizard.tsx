@@ -2089,7 +2089,7 @@ export function SignalWizard({
           <DialogHeader>
             <DialogTitle>Salir de crear señal?</DialogTitle>
             <DialogDescription>
-              Tu progreso se guarda como borrador. Podés volver más tarde desde el Panel.
+              Tu progreso se guarda como borrador. Podés volver más tarde desde Mis cosas.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

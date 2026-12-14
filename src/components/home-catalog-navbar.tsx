@@ -110,10 +110,18 @@ export function HomeCatalogNavbar({ onSearchFocus }: Props) {
                 <Button
                   asChild
                   size="default"
+                  variant="outline"
+                  className="shrink-0 rounded-full border-primary-foreground/35 bg-transparent text-primary-foreground shadow-xs hover:bg-primary-foreground/10 dark:border-foreground/35 dark:text-foreground dark:hover:bg-foreground/10"
+                >
+                  <Link href="/listings">Ver habitaciones</Link>
+                </Button>
+                <Button
+                  asChild
+                  size="default"
                   variant="secondary"
                   className="shrink-0 rounded-full shadow-xs"
                 >
-                  <Link href="/mis-cosas">Panel</Link>
+                  <Link href="/mis-cosas">Mis cosas</Link>
                 </Button>
                 <form action={signOutAction} className="shrink-0">
                   <Button
@@ -184,13 +192,22 @@ export function HomeCatalogNavbar({ onSearchFocus }: Props) {
             </button>
             <nav className="flex flex-col gap-1">
               {showPanel && !designPreview ? (
-                <Link
-                  href="/mis-cosas"
-                  className="rounded-lg px-3 py-3 text-base font-semibold hover:bg-muted"
-                  onClick={closeMenu}
-                >
-                  Panel
-                </Link>
+                <>
+                  <Link
+                    href="/listings"
+                    className="rounded-lg px-3 py-3 text-base font-semibold hover:bg-muted"
+                    onClick={closeMenu}
+                  >
+                    Ver habitaciones
+                  </Link>
+                  <Link
+                    href="/mis-cosas"
+                    className="rounded-lg px-3 py-3 text-base font-semibold hover:bg-muted"
+                    onClick={closeMenu}
+                  >
+                    Mis cosas
+                  </Link>
+                </>
               ) : (
                 <Link
                   href="/login"

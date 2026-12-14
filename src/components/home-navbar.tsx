@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { EncontrateLockup } from "@/components/encontrate-lockup";
 import { HOME_PAGE_GUTTER_CLASS } from "@/lib/home-catalog-layout";
-import { isPublicListingDetailPath } from "@/lib/listing-route";
+import { usesPlainSiteBackground } from "@/lib/listing-route";
 import { cn } from "@/lib/utils";
 
 function isBuscarHabitacionPath(p: string | null): boolean {
@@ -49,7 +49,7 @@ export function HomeNavbar({ topOffset = "none" }: { topOffset?: TopOffset } = {
 
   const closeMenu = () => setMenuOpen(false);
   const plainBackground =
-    isPublicListingDetailPath(pathname) || pathname === "/";
+    usesPlainSiteBackground(pathname) || pathname === "/";
 
   const buscarActive = isBuscarHabitacionPath(pathname);
   const cargarActive = isCargaHabitacionPath(pathname);
@@ -138,7 +138,7 @@ export function HomeNavbar({ topOffset = "none" }: { topOffset?: TopOffset } = {
                   className={desktopNavItem(misCosasActive)}
                   aria-current={misCosasActive ? "page" : undefined}
                 >
-                  Panel
+                  Mis cosas
                 </Link>
               ) : null}
             </nav>
@@ -256,7 +256,7 @@ export function HomeNavbar({ topOffset = "none" }: { topOffset?: TopOffset } = {
                 aria-current={misCosasActive ? "page" : undefined}
                 onClick={closeMenu}
               >
-                Panel
+                Mis cosas
               </Link>
             ) : (
               <Link

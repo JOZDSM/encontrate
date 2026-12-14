@@ -189,8 +189,8 @@ export function BuscarHuespedForm({ initial }: BuscarHuespedFormProps) {
               Buscar huéspedes activamente
             </span>
             <span className="block text-sm leading-5 text-muted-foreground">
-              Cuando se publique una señal nueva que coincida, te aviso en el
-              Panel.
+              Cuando se publique una señal nueva que coincida, te aviso en
+              Mis cosas.
             </span>
           </div>
         </label>
@@ -207,7 +207,7 @@ export function BuscarHuespedForm({ initial }: BuscarHuespedFormProps) {
               Notificarme por email
             </span>
             <span className="block text-sm leading-5 text-muted-foreground">
-              Además del aviso en el Panel, mandamos un email a tu casilla.
+              Además del aviso en Mis cosas, mandamos un email a tu casilla.
             </span>
           </div>
         </label>

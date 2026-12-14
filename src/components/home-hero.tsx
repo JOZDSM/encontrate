@@ -69,7 +69,7 @@ export function HomeHero() {
               className="w-full rounded-full font-medium shadow-xs"
             >
               <Link href={authed ? "/mis-cosas" : "/login"}>
-                {authed ? "Panel" : "Iniciá sesión"}
+                {authed ? "Mis cosas" : "Iniciá sesión"}
               </Link>
             </Button>
           </div>

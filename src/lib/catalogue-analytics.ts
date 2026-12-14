@@ -26,29 +26,43 @@ function serviceParams(service: ServiceAnalyticsProps) {
   };
 }
 
+/** Same event name and properties in GA4 and PostHog. Undefined values are dropped. */
+function captureCatalogueEvent(
+  name: string,
+  params: Record<string, string | undefined> = {},
+) {
+  gaEvent(name, params);
+  const props: Record<string, string> = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined) props[key] = value;
+  }
+  posthog.capture(name, props);
+}
+
 export function captureServiceCardClicked(
   service: ServiceAnalyticsProps,
   catalogueSurface: string,
 ) {
-  const params = {
+  captureCatalogueEvent("service_card_clicked", {
     ...serviceParams(service),
     catalogue_surface: catalogueSurface,
-  };
-  gaEvent("service_card_clicked", params);
+  });
 }
 
 export function captureServicePageView(service: ServiceAnalyticsProps) {
-  const params = serviceParams(service);
-  gaEvent("service_page_view", params);
+  captureCatalogueEvent("service_page_view", serviceParams(service));
 }
 
 export function captureServiceContactOpenedGa(
   service: ServiceAnalyticsProps,
   surface: ServiceContactSurface,
 ) {
-  gaEvent("service_contact_opened", {
+  captureCatalogueEvent("service_contact_opened", {
     ...serviceParams(service),
     catalogue_surface: surface,
+    // Older PostHog insights filter on these names.
+    slug: service.slug,
+    surface,
   });
 }
 
@@ -57,10 +71,13 @@ export function captureServiceContactOptionClickedGa(
   option: ServiceContactOption,
   surface: ServiceContactSurface,
 ) {
-  gaEvent("service_contact_option_clicked", {
+  captureCatalogueEvent("service_contact_option_clicked", {
     ...serviceParams(service),
     catalogue_surface: surface,
     contact_option: option,
+    slug: service.slug,
+    surface,
+    option,
   });
 }
 
@@ -69,7 +86,7 @@ export function captureServiceOutboundClicked(
   option: Extract<ServiceContactOption, "instagram" | "website">,
   catalogueSurface: string,
 ) {
-  gaEvent("service_outbound_clicked", {
+  captureCatalogueEvent("service_outbound_clicked", {
     ...serviceParams(service),
     catalogue_surface: catalogueSurface,
     contact_option: option,
@@ -77,11 +94,11 @@ export function captureServiceOutboundClicked(
 }
 
 export function captureServiceShareClicked(service: ServiceAnalyticsProps) {
-  gaEvent("service_share_clicked", serviceParams(service));
+  captureCatalogueEvent("service_share_clicked", serviceParams(service));
 }
 
 export function captureCatalogueSearchOpened() {
-  gaEvent("catalogue_search_opened");
+  captureCatalogueEvent("catalogue_search_opened");
 }
 
 export function captureCatalogueSearchResultClicked(
@@ -91,34 +108,23 @@ export function captureCatalogueSearchResultClicked(
     ...serviceParams(service),
     catalogue_surface: "search",
   };
-  gaEvent("catalogue_search_result_clicked", params);
-  gaEvent("service_card_clicked", params);
+  captureCatalogueEvent("catalogue_search_result_clicked", params);
+  captureCatalogueEvent("service_card_clicked", params);
 }
 
-/** Dual-write Contactar open to PostHog + GA4. */
+/** Contactar open, written to PostHog and GA4. */
 export function captureServiceContactOpenedDual(
   service: ServiceAnalyticsProps,
   surface: ServiceContactSurface,
 ) {
-  posthog.capture("service_contact_opened", {
-    service_id: service.serviceId,
-    slug: service.slug,
-    surface,
-  });
   captureServiceContactOpenedGa(service, surface);
 }
 
-/** Dual-write Contactar option click to PostHog + GA4. */
+/** Contactar option click, written to PostHog and GA4. */
 export function captureServiceContactOptionClickedDual(
   service: ServiceAnalyticsProps,
   option: ServiceContactOption,
   surface: ServiceContactSurface,
 ) {
-  posthog.capture("service_contact_option_clicked", {
-    service_id: service.serviceId,
-    slug: service.slug,
-    option,
-    surface,
-  });
   captureServiceContactOptionClickedGa(service, option, surface);
 }

@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { ServiceHeroMobileBackButton } from "@/components/service-hero-mobile-controls";
 import { Card, CardContent } from "@/components/ui/card";
+import { HOME_PAGE_GUTTER_CLASS } from "@/lib/home-catalog-layout";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Aviso legal",
@@ -9,7 +14,18 @@ export const metadata: Metadata = {
 
 export default function AvisoPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-12">
+    <div className="w-full pb-12">
+      <div className={cn("flex items-center pt-4 md:pt-6", HOME_PAGE_GUTTER_CLASS)}>
+        <ServiceHeroMobileBackButton className="md:hidden" />
+        <Link
+          href="/"
+          className="hidden items-center gap-1.5 text-sm font-medium text-white/90 transition-colors hover:text-white md:inline-flex"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+          Volver
+        </Link>
+      </div>
+      <div className="mx-auto w-full max-w-3xl px-4 pt-6 md:pt-8">
       <Card className="border border-border bg-card shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1)]">
         <CardContent className="space-y-8 p-6 text-sm leading-relaxed text-card-foreground md:p-8">
           <header className="space-y-2">
@@ -376,6 +392,7 @@ export default function AvisoPage() {
           </section>
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 }

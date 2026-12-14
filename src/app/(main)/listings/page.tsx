@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import type { ListingSearchResult } from "@/components/listing-search-result-card";
 import type { ListingWindowValue } from "@/lib/listing-window-options";
+import { ListingSearchTracker } from "@/components/listing-search-tracker";
 import { ListingsFilterPanel } from "@/components/listings-filter-panel";
 import { ListingsResultsPanel } from "@/components/listings-results-panel";
 import { parseBarcelonaZonesParam } from "@/lib/barcelona-zones";
@@ -169,6 +170,30 @@ export default async function ListingsPage({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col text-foreground">
+      <ListingSearchTracker
+        city={city}
+        country={country}
+        zones={zones.join(",")}
+        dateMode={dateMode}
+        checkIn={rangeStart && rangeEnd ? sp.checkIn : undefined}
+        checkOut={rangeStart && rangeEnd ? sp.checkOut : undefined}
+        flexDays={
+          dateMode === "exact" && rangeFlexDays
+            ? String(rangeFlexDays)
+            : undefined
+        }
+        flexStay={dateMode === "flex" ? sp.flexStay : undefined}
+        flexMonths={dateMode === "flex" ? sp.flexMonths : undefined}
+        bedSize={sp.bedSize}
+        windowType={sp.windowType}
+        roomSizeSqm={sp.roomSizeSqm}
+        furnished={sp.furnished}
+        apartmentRooms={sp.apartmentRooms}
+        apartmentBaths={sp.apartmentBaths}
+        apartmentSizeSqm={sp.apartmentSizeSqm}
+        wifi={sp.wifi}
+        resultCount={listingCards.length}
+      />
       <div className="flex min-h-0 flex-1 flex-col px-4">
         <div
           className={cn(

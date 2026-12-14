@@ -13,6 +13,7 @@ import { isUserProfileComplete } from "@/lib/profile";
 import { canEditListingAsOwnerOrAdmin } from "@/lib/listing-edit-permissions";
 import { isPlatformAdmin } from "@/lib/admin";
 import { ListingHostContact } from "@/components/listing-host-contact";
+import { ListingPageViewTracker } from "@/components/listing-page-view-tracker";
 import { ListingPhotoGallery } from "@/components/listing-photo-gallery";
 import {
   Bath,
@@ -78,8 +79,19 @@ export default async function ListingDetailPage({
       }
     });
   }
+  const trackView = Boolean(viewerId) && !isHost && !isPlatformAdmin(session);
+
   return (
     <div className="bg-background">
+      {trackView ? (
+        <ListingPageViewTracker
+          listingId={listing.id}
+          title={listing.title}
+          neighborhood={listing.neighborhood}
+          city={listing.city}
+          bedSize={listing.bedSize}
+        />
+      ) : null}
       <div className="mx-auto w-full max-w-5xl px-4 pt-8 pb-12 text-foreground">
         <header className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">

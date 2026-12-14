@@ -17,7 +17,11 @@ import {
 } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { captureCatalogueSearchResultClicked } from "@/lib/catalogue-analytics";
+import {
+  captureCatalogueSearchPerformed,
+  captureCatalogueSearchResultClicked,
+  normalizeSearchQuery,
+} from "@/lib/catalogue-analytics";
 import type { ServiceOffering } from "@/lib/mock-services-catalog";
 import { HOME_PAGE_GUTTER_CLASS } from "@/lib/home-catalog-layout";
 import { searchCatalog } from "@/lib/catalog-search";
@@ -60,6 +64,7 @@ export function CatalogSearchOverlay({
   const [query, setQuery] = useState("");
   const [mounted, setMounted] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const lastTrackedQuery = useRef("");
   const titleId = useId();
 
   useEffect(() => setMounted(true), []);
@@ -67,6 +72,7 @@ export function CatalogSearchOverlay({
   useEffect(() => {
     if (!open) {
       setQuery("");
+      lastTrackedQuery.current = "";
       return;
     }
     const id = window.setTimeout(() => inputRef.current?.focus(), 50);
@@ -89,7 +95,49 @@ export function CatalogSearchOverlay({
     () => searchCatalog(services, query),
     [services, query],
   );
+  const resultCount = useMemo(
+    () => groups.reduce((count, group) => count + group.items.length, 0),
+    [groups],
+  );
   const hasQuery = query.trim().length > 0;
+
+  useEffect(() => {
+    if (!open) return;
+    const normalized = normalizeSearchQuery(query);
+    if (normalized.length < 2 || services.length === 0) return;
+    const timeout = window.setTimeout(() => {
+      if (lastTrackedQuery.current === normalized) return;
+      lastTrackedQuery.current = normalized;
+      captureCatalogueSearchPerformed(query, resultCount);
+    }, 700);
+    return () => window.clearTimeout(timeout);
+  }, [open, query, resultCount, services.length]);
+
+  function trackResultClick(service: {
+    id: string;
+    slug: string;
+    title: string;
+    professionalName: string;
+  }) {
+    const normalized = normalizeSearchQuery(query);
+    if (
+      normalized.length >= 2 &&
+      services.length > 0 &&
+      lastTrackedQuery.current !== normalized
+    ) {
+      lastTrackedQuery.current = normalized;
+      captureCatalogueSearchPerformed(query, resultCount);
+    }
+    captureCatalogueSearchResultClicked(
+      {
+        serviceId: service.id,
+        slug: service.slug,
+        title: service.title,
+        professionalName: service.professionalName,
+      },
+      query,
+    );
+  }
 
   if (!mounted || !open) return null;
 
@@ -177,8 +225,8 @@ export function CatalogSearchOverlay({
                             <Link
                               href={href}
                               onClick={() => {
-                                captureCatalogueSearchResultClicked({
-                                  serviceId: hit.service.id,
+                                trackResultClick({
+                                  id: hit.service.id,
                                   slug: hit.service.slug!,
                                   title: hit.service.title,
                                   professionalName: hit.service.professionalName,

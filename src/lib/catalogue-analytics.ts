@@ -26,17 +26,24 @@ function serviceParams(service: ServiceAnalyticsProps) {
   };
 }
 
+type CatalogueParam = string | number | undefined;
+
 /** Same event name and properties in GA4 and PostHog. Undefined values are dropped. */
 function captureCatalogueEvent(
   name: string,
-  params: Record<string, string | undefined> = {},
+  params: Record<string, CatalogueParam> = {},
 ) {
   gaEvent(name, params);
-  const props: Record<string, string> = {};
+  const props: Record<string, string | number> = {};
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) props[key] = value;
   }
   posthog.capture(name, props);
+}
+
+/** Lowercased, collapsed query used so "Masaje" and "masaje" group together. */
+export function normalizeSearchQuery(query: string): string {
+  return query.trim().replace(/\s+/g, " ").toLowerCase().slice(0, 100);
 }
 
 export function captureServiceCardClicked(
@@ -101,12 +108,28 @@ export function captureCatalogueSearchOpened() {
   captureCatalogueEvent("catalogue_search_opened");
 }
 
+/** Fired once a typed catalogue query settles, including searches with no results. */
+export function captureCatalogueSearchPerformed(
+  query: string,
+  resultCount: number,
+) {
+  const searchQuery = normalizeSearchQuery(query);
+  if (searchQuery.length < 2) return;
+  captureCatalogueEvent("catalogue_search_performed", {
+    search_query: searchQuery,
+    result_count: resultCount,
+  });
+}
+
 export function captureCatalogueSearchResultClicked(
   service: ServiceAnalyticsProps,
+  query?: string,
 ) {
+  const searchQuery = query ? normalizeSearchQuery(query) : "";
   const params = {
     ...serviceParams(service),
     catalogue_surface: "search",
+    ...(searchQuery.length >= 2 ? { search_query: searchQuery } : {}),
   };
   captureCatalogueEvent("catalogue_search_result_clicked", params);
   captureCatalogueEvent("service_card_clicked", params);

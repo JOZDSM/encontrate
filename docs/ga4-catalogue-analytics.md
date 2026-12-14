@@ -29,6 +29,7 @@ Admin → Data display → Custom definitions → Create custom dimensions:
 | Professional name    | Event | `professional_name`    |
 | Catalogue surface    | Event | `catalogue_surface`    |
 | Contact option       | Event | `contact_option`       |
+| Search query         | Event | `search_query`         |
 
 Dimensions only apply to events received **after** they are registered.
 
@@ -43,7 +44,8 @@ Dimensions only apply to events received **after** they are registered.
 | `service_outbound_clicked`         | Direct website/Instagram icon (not dialog)   |
 | `service_share_clicked`            | Compartir                                    |
 | `catalogue_search_opened`          | Catalogue search overlay opened              |
-| `catalogue_search_result_clicked`  | Search result clicked                        |
+| `catalogue_search_performed`       | Typed query settled (`search_query`, `result_count`) |
+| `catalogue_search_result_clicked`  | Search result clicked (`search_query` included) |
 
 `catalogue_surface` examples: `recommended`, category slug, `search`, `similar`, `hero`, `description`.
 

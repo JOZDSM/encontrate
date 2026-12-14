@@ -36,10 +36,10 @@ export async function updateMyProfileAction(input: {
   whatsappNumber: string;
 }): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
 
   const parsed = UpdateProfileSchema.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "Revisa los campos." };
+  if (!parsed.success) return { ok: false, error: "Revisá los campos." };
 
   const before = await prisma.user.findUnique({
     where: { id: session.user.id },

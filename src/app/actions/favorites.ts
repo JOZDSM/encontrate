@@ -13,7 +13,7 @@ export async function toggleListingFavorite(
 > {
   const session = await auth();
   if (!session?.user?.id) {
-    return { ok: false, error: "Inicia sesión para guardar favoritos." };
+    return { ok: false, error: "Iniciá sesión para guardar favoritos." };
   }
   if (!isUserProfileComplete(session)) {
     return { ok: false, error: "Completá tu perfil para usar favoritos." };

@@ -19,7 +19,7 @@ export async function sendListingMessage(
   input: z.infer<typeof messageSchema>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -92,7 +92,7 @@ export async function sendInquiryReply(
   input: z.infer<typeof inquiryReplySchema>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }

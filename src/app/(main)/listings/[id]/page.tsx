@@ -300,7 +300,7 @@ export default async function ListingDetailPage({
           </section>
         ) : (
           <section className="rounded-2xl border border-border bg-muted/20 p-4 text-sm">
-            <p className="mb-3">Inicia sesión para solicitar fechas en este anuncio.</p>
+            <p className="mb-3">Iniciá sesión para solicitar fechas en este anuncio.</p>
             <Button asChild>
               <Link href="/login">Entrar</Link>
             </Button>

@@ -359,7 +359,7 @@ export default function AvisoPage() {
           <section className="space-y-3 border-t border-border pt-6">
             <h2 className="text-base font-semibold">Contacto</h2>
             <p>
-              Para consultas relativas a este aviso legal o al Sitio, puedes
+              Para consultas relativas a este aviso legal o al Sitio, podés
               utilizar el formulario de{" "}
               <a href="/contacto" className="underline underline-offset-2">
                 Contacto

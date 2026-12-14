@@ -22,7 +22,7 @@ export async function createBookingRequest(
   input: z.infer<typeof requestSchema>,
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -30,7 +30,7 @@ export async function createBookingRequest(
   if (previewBlock) return { ok: false, error: previewBlock };
 
   if (!rateLimit(`book:${session.user.id}`, 10, 60_000)) {
-    return { ok: false, error: "Demasiadas solicitudes. Espera un momento." };
+    return { ok: false, error: "Demasiadas solicitudes. Esperá un momento." };
   }
 
   const parsed = requestSchema.safeParse(input);
@@ -48,7 +48,7 @@ export async function createBookingRequest(
   });
   if (!listing) return { ok: false, error: "Anuncio no encontrado." };
   if (listing.hostId === session.user.id) {
-    return { ok: false, error: "No puedes reservar tu propio anuncio." };
+    return { ok: false, error: "No podés reservar tu propio anuncio." };
   }
 
   const conflict = await listingHasConflict(
@@ -73,7 +73,7 @@ export async function createBookingRequest(
     await sendEmail({
       to: listing.host.email,
       subject: `Nueva solicitud: ${listing.title}`,
-      html: `<p>Tienes una nueva solicitud de reserva en <strong>${listing.title}</strong>.</p>
+      html: `<p>Tenés una nueva solicitud de reserva en <strong>${listing.title}</strong>.</p>
         <p>Entrada: ${parsed.data.startDate} · Salida: ${parsed.data.endDate}</p>
         <p><a href="${process.env.NEXT_PUBLIC_APP_URL ?? ""}/mis-cosas/mensajes">Ver mensajes</a></p>`,
     });
@@ -90,7 +90,7 @@ export async function confirmBooking(
   bookingId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   const previewBlock = designPreviewWriteBlockedMessage(session);
   if (previewBlock) return { ok: false, error: previewBlock };
 
@@ -138,7 +138,7 @@ export async function confirmBooking(
       to: booking.guest.email,
       subject: `Reserva confirmada: ${booking.listing.title}`,
       html: `<p>Tu reserva en <strong>${booking.listing.title}</strong> fue <strong>confirmada</strong>.</p>
-        <p>Podrás ver la dirección completa en tu panel si el anfitrión la indicó.</p>
+        <p>Vas a poder ver la dirección completa en tu panel si el anfitrión la indicó.</p>
         <p><a href="${process.env.NEXT_PUBLIC_APP_URL ?? ""}/mis-cosas/mensajes">Ver mensajes</a></p>`,
     });
   }
@@ -154,7 +154,7 @@ export async function declineBooking(
   bookingId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   const previewBlockDecline = designPreviewWriteBlockedMessage(session);
   if (previewBlockDecline) return { ok: false, error: previewBlockDecline };
 
@@ -192,7 +192,7 @@ export async function cancelBookingAsGuest(
   bookingId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   const previewBlockCancel = designPreviewWriteBlockedMessage(session);
   if (previewBlockCancel) return { ok: false, error: previewBlockCancel };
 

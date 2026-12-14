@@ -16,7 +16,7 @@ export async function sendContactMessageAction(
   input: z.infer<typeof contactSchema>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -25,7 +25,7 @@ export async function sendContactMessageAction(
   if (previewBlock) return { ok: false, error: previewBlock };
 
   if (!rateLimit(`contact:${session.user.id}`, 6, 60_000)) {
-    return { ok: false, error: "Demasiados mensajes. Espera un momento." };
+    return { ok: false, error: "Demasiados mensajes. Esperá un momento." };
   }
 
   const parsed = contactSchema.safeParse(input);

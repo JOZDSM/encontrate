@@ -141,7 +141,7 @@ export function CatalogSearchOverlay({
         <div className="mx-auto mt-8 w-full max-w-2xl flex-1 overflow-y-auto pb-24">
           {!hasQuery ? (
             <p className="text-center text-sm text-white/50">
-              Escribe para ver resultados.
+              Escribí para ver resultados.
             </p>
           ) : groups.length === 0 ? (
             <p className="text-center text-sm text-white/50">

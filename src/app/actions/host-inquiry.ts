@@ -20,7 +20,7 @@ export async function sendHostInquiry(
   input: z.infer<typeof inquirySchema>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -46,7 +46,7 @@ export async function sendHostInquiry(
 
   // Burst protection (still useful even with the one-per-listing check).
   if (!rateLimit(`host-inquiry:${session.user.id}`, 6, 60_000)) {
-    return { ok: false, error: "Demasiadas solicitudes. Espera un momento." };
+    return { ok: false, error: "Demasiadas solicitudes. Esperá un momento." };
   }
 
   const listing = await prisma.listing.findUnique({
@@ -146,7 +146,7 @@ export async function sendSignalInquiry(
   input: z.infer<typeof signalInquirySchema>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -170,7 +170,7 @@ export async function sendSignalInquiry(
   }
 
   if (!rateLimit(`signal-inquiry:${session.user.id}`, 6, 60_000)) {
-    return { ok: false, error: "Demasiadas solicitudes. Espera un momento." };
+    return { ok: false, error: "Demasiadas solicitudes. Esperá un momento." };
   }
 
   const signal = await prisma.signal.findUnique({

@@ -337,8 +337,8 @@ export function AdminServiceForm({
             onError={setError}
           />
           <ServiceImageUploadField
-            label="Imagen de móvil (vertical)"
-            hint="Hero en móvil. Si no subís una, se usa la de escritorio."
+            label="Imagen de celular (vertical)"
+            hint="Hero en el celular. Si no subís una, se usa la de escritorio."
             value={values.imageMobileUrl}
             previewAspect="portrait"
             onChange={(url) => setField("imageMobileUrl", url)}

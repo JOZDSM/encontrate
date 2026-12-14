@@ -21,7 +21,7 @@ const allowedNeighborhoodLabels = new Set(
 
 function listingParseErrorMessage(err: z.ZodError): string {
   const issue = err.issues[0];
-  if (!issue) return "Revisa los campos del formulario.";
+  if (!issue) return "Revisá los campos del formulario.";
   const top = issue.path[0];
   if (top === "title") {
     return "El título debe tener entre 3 y 120 caracteres.";
@@ -38,7 +38,7 @@ function listingParseErrorMessage(err: z.ZodError): string {
   if (top === "windowTypes") {
     return "Elegí al menos un tipo de ventana.";
   }
-  return "Revisa los campos del formulario.";
+  return "Revisá los campos del formulario.";
 }
 
 const listingSchema = z.object({
@@ -99,7 +99,7 @@ export async function createListing(
   input: z.infer<typeof listingSchema>,
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -153,7 +153,7 @@ export async function updateListing(
   input: z.infer<typeof listingSchema>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -214,7 +214,7 @@ export async function deleteListing(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }

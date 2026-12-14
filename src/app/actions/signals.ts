@@ -179,7 +179,7 @@ type GetOwnedSignal =
 
 async function getOwnedSignal(signalId: string): Promise<GetOwnedSignal> {
   const session = await auth();
-  if (!session?.user?.id) return { kind: "error", error: "Inicia sesión." };
+  if (!session?.user?.id) return { kind: "error", error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { kind: "error", error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -203,7 +203,7 @@ export async function createDraftSignal(
   options: { force?: boolean } = {},
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -243,7 +243,7 @@ export async function updateSignalStep(
     const issue = parsed.error.issues[0];
     return {
       ok: false,
-      error: issue?.message ?? "Revisa los campos del formulario.",
+      error: issue?.message ?? "Revisá los campos del formulario.",
     };
   }
 
@@ -414,7 +414,7 @@ export async function updateSignalListingAlerts(
 
   const parsed = listingAlertsSchema.safeParse(input);
   if (!parsed.success) {
-    return { ok: false, error: "Revisa los campos del formulario." };
+    return { ok: false, error: "Revisá los campos del formulario." };
   }
 
   await prisma.signal.update({
@@ -440,7 +440,7 @@ export async function sendSignalInquiryReply(
   input: z.infer<typeof signalInquiryReplySchema>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -503,7 +503,7 @@ export async function markGuestListingMatchViewed(
   matchId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
 
   // Owner-gated through the linked Señal: only the user who owns the matching
   // Señal can mark their own match notification as viewed.

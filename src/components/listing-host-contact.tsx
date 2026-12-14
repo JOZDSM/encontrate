@@ -166,7 +166,7 @@ export function ListingHostContact({
                 <DialogDescription>
                   Le haremos llegar tu mensaje al anfitrión. Podés elegir si
                   también le compartimos tu número de WhatsApp y/o email para
-                  que se comunique contigo.
+                  que se comunique con vos.
                 </DialogDescription>
               </DialogHeader>
               <form

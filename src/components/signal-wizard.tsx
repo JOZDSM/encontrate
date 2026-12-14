@@ -548,7 +548,7 @@ export function SignalWizard({
       }),
       Placeholder.configure({
         placeholder:
-          "Ej. Qué tal? Soy un estudiante de medicina aquí en Barcelona por un semestre. Estoy buscando una habitación en un piso con gente buena onda, joven, con ganas de hacer planes.",
+          "Ej. Qué tal? Soy un estudiante de medicina acá en Barcelona por un semestre. Estoy buscando una habitación en un piso con gente buena onda, joven, con ganas de hacer planes.",
       }),
     ],
     content: initialState.description ?? "",
@@ -985,7 +985,7 @@ export function SignalWizard({
                       Lanzá una Señal: Introducite
                     </h1>
                     <p className="text-sm leading-5 text-muted-foreground">
-                      Hacé saber que estás buscando hospedaje; rellená tu información
+                      Hacé saber que estás buscando hospedaje; completá tu información
                       básica en este primer paso (vas a poder describirte con tus propias
                       palabras en el último paso).
                     </p>
@@ -1150,7 +1150,7 @@ export function SignalWizard({
                           Cargar imagen
                         </span>
                         <span className="text-xs text-muted-foreground">
-                          (Podés arrastrar y soltar aquí)
+                          (Podés arrastrar y soltar acá)
                         </span>
                       </div>
                     </label>
@@ -1781,10 +1781,10 @@ export function SignalWizard({
                         }
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Da igual" />
+                          <SelectValue placeholder="Da lo mismo" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="any">Da igual</SelectItem>
+                          <SelectItem value="any">Da lo mismo</SelectItem>
                           {ROOM_SIZE_OPTIONS.map((o) => (
                             <SelectItem key={o.value} value={o.value}>
                               {o.label}
@@ -1805,10 +1805,10 @@ export function SignalWizard({
                         }
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Da igual" />
+                          <SelectValue placeholder="Da lo mismo" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="any">Da igual</SelectItem>
+                          <SelectItem value="any">Da lo mismo</SelectItem>
                           {APARTMENT_SIZE_STEPS.map((n) => (
                             <SelectItem key={n} value={String(n)}>
                               {n} m²
@@ -1834,10 +1834,10 @@ export function SignalWizard({
                         }
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Da igual" />
+                          <SelectValue placeholder="Da lo mismo" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="any">Da igual</SelectItem>
+                          <SelectItem value="any">Da lo mismo</SelectItem>
                           <SelectItem value="si">Sí</SelectItem>
                           <SelectItem value="no">No</SelectItem>
                         </SelectContent>
@@ -1855,7 +1855,7 @@ export function SignalWizard({
                         max={20}
                         value={preferredApartmentRoomsMin}
                         onChange={(e) => setPreferredApartmentRoomsMin(e.target.value)}
-                        placeholder="Da igual"
+                        placeholder="Da lo mismo"
                       />
                     </div>
                   </section>
@@ -1875,7 +1875,7 @@ export function SignalWizard({
                         max={20}
                         value={preferredApartmentBathsMin}
                         onChange={(e) => setPreferredApartmentBathsMin(e.target.value)}
-                        placeholder="Da igual"
+                        placeholder="Da lo mismo"
                       />
                     </div>
                     <div className="space-y-2">
@@ -1890,10 +1890,10 @@ export function SignalWizard({
                         }
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Da igual" />
+                          <SelectValue placeholder="Da lo mismo" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="any">Da igual</SelectItem>
+                          <SelectItem value="any">Da lo mismo</SelectItem>
                           <SelectItem value="si">Sí</SelectItem>
                           <SelectItem value="no">No</SelectItem>
                         </SelectContent>

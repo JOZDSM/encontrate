@@ -162,7 +162,7 @@ export function SignupForm() {
                 className={cn(inputDesign, "text-base")}
               />
               <p className="text-sm text-muted-foreground">
-                Vamos a usar este email para contactarnos contigo e identificarte
+                Vamos a usar este email para contactarnos con vos e identificarte
                 dentro de nuestro sistema. No tenés porqué incluirlo o compartirlo
                 con nadie más que entre a encontrate.
               </p>

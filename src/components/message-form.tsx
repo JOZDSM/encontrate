@@ -37,7 +37,7 @@ export function MessageForm({
       <Textarea
         value={body}
         onChange={(e) => setBody(e.target.value)}
-        placeholder="Escribe un mensaje…"
+        placeholder="Escribí un mensaje…"
         rows={3}
         required
       />

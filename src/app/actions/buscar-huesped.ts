@@ -60,7 +60,7 @@ export async function saveBuscarHuespedFilter(
   input: BuscarHuespedFilterInput,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
   if (!isUserApproved(session)) {
     return { ok: false, error: "Tu cuenta está pendiente de aprobación." };
   }
@@ -72,7 +72,7 @@ export async function saveBuscarHuespedFilter(
     const issue = parsed.error.issues[0];
     return {
       ok: false,
-      error: issue?.message ?? "Revisa los campos del formulario.",
+      error: issue?.message ?? "Revisá los campos del formulario.",
     };
   }
 
@@ -96,7 +96,7 @@ export async function markSignalMatchViewed(
   matchId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await auth();
-  if (!session?.user?.id) return { ok: false, error: "Inicia sesión." };
+  if (!session?.user?.id) return { ok: false, error: "Iniciá sesión." };
 
   // Owner-gated: only the host who received the match can mark it viewed.
   const match = await prisma.signalMatch.findUnique({

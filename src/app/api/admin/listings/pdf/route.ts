@@ -4,6 +4,7 @@ import { isPlatformAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { buildAdminListingsPdfBuffer } from "@/lib/listing-pdf/build-admin-listings-pdf";
 import type { AdminListingsPdfListing } from "@/lib/listing-pdf/admin-listings-pdf-document";
+import { resolveAdminCatalogListingPhotos } from "@/lib/listing-pdf/fetch-listing-photo-src";
 import type { ListingWindowValue } from "@/lib/listing-window-options";
 import { rateLimit } from "@/lib/rate-limit";
 
@@ -35,6 +36,9 @@ export async function GET() {
     select: {
       title: true,
       neighborhood: true,
+      description: true,
+      priceMonthlyEur: true,
+      priceNote: true,
       bedSize: true,
       windowTypes: true,
       roomSizeSqm: true,
@@ -43,21 +47,36 @@ export async function GET() {
       apartmentBaths: true,
       apartmentSizeSqm: true,
       wifi: true,
+      photos: {
+        orderBy: { sortOrder: "asc" },
+        select: { url: true },
+      },
     },
   });
 
-  const listings: AdminListingsPdfListing[] = rows.map((row) => ({
-    title: row.title,
-    neighborhood: row.neighborhood,
-    bedSize: row.bedSize,
-    windowTypes: row.windowTypes as ListingWindowValue[],
-    roomSizeSqm: row.roomSizeSqm,
-    furnished: row.furnished,
-    apartmentRooms: row.apartmentRooms,
-    apartmentBaths: row.apartmentBaths,
-    apartmentSizeSqm: row.apartmentSizeSqm,
-    wifi: row.wifi,
-  }));
+  const listings: AdminListingsPdfListing[] = await Promise.all(
+    rows.map(async (row) => {
+      const photos = await resolveAdminCatalogListingPhotos(
+        row.photos.map((p) => p.url),
+      );
+      return {
+        title: row.title,
+        neighborhood: row.neighborhood,
+        description: row.description,
+        priceMonthlyEur: row.priceMonthlyEur,
+        priceNote: row.priceNote,
+        bedSize: row.bedSize,
+        windowTypes: row.windowTypes as ListingWindowValue[],
+        roomSizeSqm: row.roomSizeSqm,
+        furnished: row.furnished,
+        apartmentRooms: row.apartmentRooms,
+        apartmentBaths: row.apartmentBaths,
+        apartmentSizeSqm: row.apartmentSizeSqm,
+        wifi: row.wifi,
+        photos,
+      };
+    }),
+  );
 
   try {
     const { buffer, filename } = await buildAdminListingsPdfBuffer(listings);

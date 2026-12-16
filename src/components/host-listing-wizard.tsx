@@ -1293,12 +1293,13 @@ export function HostListingWizard() {
                         ¿Qué querés mostrar en tu anuncio?
                       </h1>
                       <p className="text-sm leading-5 text-muted-foreground">
-                        En la ficha pública aparecen botones para ver tu WhatsApp y tu email.
-                        Podés ocultar cualquiera de los dos. La opción{" "}
+                        Por ahora la ficha no muestra teléfono ni email. Quien mira el
+                        anuncio te escribe con{" "}
                         <span className="font-medium text-foreground">
-                          Enviar solicitud
-                        </span>{" "}
-                        sigue disponible para que te escriban por la plataforma.
+                          Contactar
+                        </span>
+                        . Estas opciones quedan guardadas para cuando volvamos a
+                        mostrar esos botones.
                       </p>
                     </div>
 
@@ -1320,8 +1321,8 @@ export function HostListingWizard() {
                             Mostrar mi número de WhatsApp / teléfono
                           </span>
                           <span className="block text-sm leading-5 text-muted-foreground">
-                            Si lo desmarcás, el botón &quot;Teléfono&quot; queda deshabilitado
-                            para quien mira el anuncio.
+                            Queda guardado para cuando el botón &quot;Teléfono&quot; vuelva a
+                            la ficha.
                           </span>
                         </div>
                       </label>
@@ -1338,7 +1339,7 @@ export function HostListingWizard() {
                             Mostrar mi email
                           </span>
                           <span className="block text-sm leading-5 text-muted-foreground">
-                            Si lo desmarcás, el botón &quot;Email&quot; queda deshabilitado en la
+                            Queda guardado para cuando el botón &quot;Email&quot; vuelva a la
                             ficha.
                           </span>
                         </div>

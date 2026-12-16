@@ -7,6 +7,7 @@ import { isUserApproved } from "@/lib/approval";
 import { designPreviewWriteBlockedMessage } from "@/lib/design-preview";
 import { prisma } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
+import { parseAdminEmails } from "@/lib/admin";
 import { sendEmail } from "@/lib/email";
 
 const inquirySchema = z.object({
@@ -113,11 +114,84 @@ export async function sendHostInquiry(
     await sendEmail({ to: recipientEmail, subject, html }).catch(() => {});
   }
 
+  await notifyAdminsOfListingInquiry({
+    listingTitle: listing.title,
+    listingNeighborhood: listing.neighborhood,
+    listingCity: listing.city,
+    listingId: listing.id,
+    hostName: listing.host.name?.trim() || "—",
+    hostEmail: recipientEmail || "—",
+    guestName: session.user.name?.trim() || "—",
+    guestEmail: session.user.email?.trim() || "—",
+    guestWhatsapp:
+      (session.user as { whatsappNumber?: string }).whatsappNumber?.trim() ||
+      "—",
+    shareEmail: parsed.data.shareEmail,
+    shareWhatsapp: parsed.data.shareWhatsapp,
+    message: parsed.data.message,
+  });
+
   revalidatePath("/mis-cosas/mensajes");
   revalidatePath(`/mis-cosas/mensajes/inquiry/${listing.id}/${session.user.id}`);
   revalidatePath(`/mis-cosas/mensajes/inquiry/${listing.id}/${listing.hostId}`);
 
   return { ok: true };
+}
+
+async function notifyAdminsOfListingInquiry(input: {
+  listingTitle: string;
+  listingNeighborhood: string;
+  listingCity: string;
+  listingId: string;
+  hostName: string;
+  hostEmail: string;
+  guestName: string;
+  guestEmail: string;
+  guestWhatsapp: string;
+  shareEmail: boolean;
+  shareWhatsapp: boolean;
+  message: string;
+}) {
+  const adminEmails = parseAdminEmails();
+  if (adminEmails.length === 0) {
+    console.warn("[admin notify skipped] ADMIN_EMAILS is empty", {
+      listingId: input.listingId,
+    });
+    return;
+  }
+
+  const appUrl = (
+    process.env.NEXT_PUBLIC_APP_URL ?? "https://www.encontrate.es"
+  ).replace(/\/$/, "");
+  const listingUrl = `${appUrl}/listings/${input.listingId}`;
+  const subject = `Contactar: ${input.listingTitle}`;
+  const html = `
+    <p>Alguien usó <strong>Contactar</strong> en un anuncio.</p>
+    <ul>
+      <li><strong>Anuncio</strong>: ${escapeHtml(input.listingTitle)}</li>
+      <li><strong>Barrio</strong>: ${escapeHtml(input.listingNeighborhood)}</li>
+      <li><strong>Ciudad</strong>: ${escapeHtml(input.listingCity)}</li>
+      <li><strong>Ficha</strong>: <a href="${escapeHtml(listingUrl)}">${escapeHtml(listingUrl)}</a></li>
+      <li><strong>Anfitrión</strong>: ${escapeHtml(input.hostName)} (${escapeHtml(input.hostEmail)})</li>
+      <li><strong>Huésped</strong>: ${escapeHtml(input.guestName)}</li>
+      <li><strong>Email del huésped</strong>: ${escapeHtml(input.guestEmail)}</li>
+      <li><strong>WhatsApp del huésped</strong>: ${escapeHtml(input.guestWhatsapp)}</li>
+      <li><strong>Compartió el email con el anfitrión</strong>: ${input.shareEmail ? "sí" : "no"}</li>
+      <li><strong>Compartió el WhatsApp con el anfitrión</strong>: ${input.shareWhatsapp ? "sí" : "no"}</li>
+    </ul>
+    <p><strong>Mensaje</strong>:</p>
+    <pre style="white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace;line-height:1.4;margin:0;">${escapeHtml(
+      input.message,
+    )}</pre>
+  `;
+
+  await Promise.all(
+    adminEmails.map((to) =>
+      sendEmail({ to, subject, html }).catch((err) => {
+        console.error("[admin notify failed]", { to, subject, err });
+      }),
+    ),
+  );
 }
 
 function escapeHtml(value: string): string {

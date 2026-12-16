@@ -120,7 +120,7 @@ export async function MensajesBody({ userId }: { userId: string }) {
           <section className="space-y-3 border-t border-border pt-6">
             <h2 className="text-lg font-semibold">Mensajes sin reserva</h2>
             <p className="text-sm text-muted-foreground">
-              Incluye el botón &quot;Enviar solicitud&quot; del anuncio (antes de elegir fechas).
+              Incluye el botón &quot;Contactar&quot; del anuncio (antes de elegir fechas).
             </p>
             {inquiries.length === 0 ? (
               <p className="text-sm text-muted-foreground">

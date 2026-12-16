@@ -430,9 +430,9 @@ export function HostListingForm({
       <div className="space-y-4 rounded-lg border border-border p-4">
         <p className="text-sm font-medium">Contacto en la ficha pública</p>
         <p className="text-xs text-muted-foreground">
-          En el anuncio hay botones para ver tu WhatsApp y tu email. Desmarcá lo que no
-          quieras mostrar. &quot;Enviar solicitud&quot; sigue disponible para mensajes por la
-          plataforma.
+          Por ahora la ficha no muestra teléfono ni email. Quien mira el anuncio te
+          escribe con &quot;Contactar&quot;. Estas opciones quedan guardadas para cuando
+          volvamos a mostrar esos botones.
         </p>
         <label className="flex cursor-pointer gap-3 rounded-2xl border border-border bg-muted/5 p-4 transition-colors hover:bg-muted/15">
           <Checkbox
@@ -446,8 +446,7 @@ export function HostListingForm({
               Mostrar mi número de WhatsApp / teléfono
             </span>
             <span className="block text-sm leading-5 text-muted-foreground">
-              Si lo desmarcás, el botón &quot;Teléfono&quot; queda deshabilitado para quien ve el
-              anuncio.
+              Queda guardado para cuando el botón &quot;Teléfono&quot; vuelva a la ficha.
             </span>
           </div>
         </label>
@@ -463,7 +462,7 @@ export function HostListingForm({
               Mostrar mi email
             </span>
             <span className="block text-sm leading-5 text-muted-foreground">
-              Si lo desmarcás, el botón &quot;Email&quot; queda deshabilitado en la ficha.
+              Queda guardado para cuando el botón &quot;Email&quot; vuelva a la ficha.
             </span>
           </div>
         </label>

@@ -42,11 +42,16 @@ export function ListingHostContact({
   const phoneDisabled =
     !showWhatsappOnListing || !hostWhatsappNumber?.trim();
   const emailDisabled = !showEmailOnListing || !hostEmail?.trim();
+  // Phone and email stay in the component so they can come back without
+  // rebuilding the dialogs. They are not shown on the listing for now.
+  const showPhoneAndEmail = false;
 
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
+          {showPhoneAndEmail ? (
+            <>
           {phoneDisabled ? (
             <Button
               type="button"
@@ -134,6 +139,8 @@ export function ListingHostContact({
               </DialogContent>
             </Dialog>
           )}
+            </>
+          ) : null}
 
           <Dialog
             onOpenChange={(open) => {
@@ -156,13 +163,13 @@ export function ListingHostContact({
             <DialogTrigger
               render={
                 <Button type="button" className="rounded-full">
-                  Enviar solicitud
+                  Contactar
                 </Button>
               }
             />
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
-                <DialogTitle>Enviar solicitud</DialogTitle>
+                <DialogTitle>Contactar</DialogTitle>
                 <DialogDescription>
                   Le haremos llegar tu mensaje al anfitrión. Podés elegir si
                   también le compartimos tu número de WhatsApp y/o email para

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AnimatedIcon } from "@lottiefiles/generative-icons-react";
 import { Phone, Mail } from "lucide-react";
 import { sendHostInquiry } from "@/app/actions/host-inquiry";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,35 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import messageSentIcon, {
+  src as messageSentSrc,
+} from "@/generative-icons/message-sent.mjs";
 import { captureListingContactEvent } from "@/lib/listing-contact-analytics";
+
+function InquirySentConfirmation() {
+  const [iconState, setIconState] = useState("Pending");
+
+  return (
+    <div
+      className="flex flex-col items-center gap-4 px-2 py-10 text-center"
+      role="status"
+    >
+      <AnimatedIcon
+        icon={messageSentIcon}
+        src={messageSentSrc}
+        size={96}
+        color="#bbf451"
+        variant="outline"
+        weight={2}
+        motion="strong"
+        theme="dark"
+        state={iconState}
+        onReady={() => setIconState("Sent")}
+      />
+      <DialogTitle>Tu mensaje fue enviado con éxito</DialogTitle>
+    </div>
+  );
+}
 
 export function ListingHostContact({
   listingId,
@@ -35,7 +64,7 @@ export function ListingHostContact({
   const [shareEmail, setShareEmail] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
 
   const canSubmit = useMemo(() => message.trim().length >= 5, [message]);
 
@@ -151,7 +180,7 @@ export function ListingHostContact({
                 );
               }
               setError(null);
-              setSuccess(null);
+              setSent(false);
               // Reset opt-in toggles whenever the dialog opens or closes so
               // each new inquiry starts from a no-share default.
               if (!open) {
@@ -168,6 +197,10 @@ export function ListingHostContact({
               }
             />
             <DialogContent className="sm:max-w-md">
+              {sent ? (
+                <InquirySentConfirmation />
+              ) : (
+                <>
               <DialogHeader>
                 <DialogTitle>Contactar</DialogTitle>
                 <DialogDescription>
@@ -183,7 +216,6 @@ export function ListingHostContact({
                   if (!canSubmit || sending) return;
                   setSending(true);
                   setError(null);
-                  setSuccess(null);
                   const res = await sendHostInquiry({
                     listingId,
                     message,
@@ -210,7 +242,7 @@ export function ListingHostContact({
                   setMessage("");
                   setShareWhatsapp(false);
                   setShareEmail(false);
-                  setSuccess("Solicitud enviada.");
+                  setSent(true);
                 }}
               >
                 <div className="space-y-2">
@@ -270,11 +302,6 @@ export function ListingHostContact({
                     {error}
                   </p>
                 ) : null}
-                {success ? (
-                  <p className="text-sm font-medium text-foreground" role="status">
-                    {success}
-                  </p>
-                ) : null}
 
                 <div className="flex justify-end">
                   <Button
@@ -286,6 +313,8 @@ export function ListingHostContact({
                   </Button>
                 </div>
               </form>
+              </>
+              )}
             </DialogContent>
           </Dialog>
         </div>

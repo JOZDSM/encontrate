@@ -110,8 +110,8 @@ export function HomeCatalogNavbar({ onSearchFocus }: Props) {
                 <Button
                   asChild
                   size="default"
-                  variant="outline"
-                  className="shrink-0 rounded-full border-primary-foreground/35 bg-transparent text-primary-foreground shadow-xs hover:bg-primary-foreground/10 dark:border-foreground/35 dark:text-foreground dark:hover:bg-foreground/10"
+                  variant="secondary"
+                  className="shrink-0 rounded-full shadow-xs"
                 >
                   <Link href="/listings">Ver habitaciones</Link>
                 </Button>

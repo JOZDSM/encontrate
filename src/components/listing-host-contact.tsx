@@ -1,13 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatedIcon } from "@lottiefiles/generative-icons-react";
 import { Phone, Mail } from "lucide-react";
 import { sendHostInquiry } from "@/app/actions/host-inquiry";
+import { DesignPreviewOnly } from "@/components/design-preview-only";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -22,7 +24,18 @@ import messageSentIcon, {
 import { captureListingContactEvent } from "@/lib/listing-contact-analytics";
 
 function InquirySentConfirmation() {
-  const [iconState, setIconState] = useState("Pending");
+  const looping = useRef(true);
+  const waitTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    looping.current = true;
+    return () => {
+      looping.current = false;
+      if (waitTimer.current !== null) {
+        window.clearTimeout(waitTimer.current);
+      }
+    };
+  }, []);
 
   return (
     <div
@@ -38,10 +51,29 @@ function InquirySentConfirmation() {
         weight={2}
         motion="strong"
         theme="dark"
-        state={iconState}
-        onReady={() => setIconState("Sent")}
+        onReady={(handle) => {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+          }
+          const playAgain = () => {
+            if (!looping.current) return;
+            const started = performance.now();
+            void handle.play("forward").then((played) => {
+              if (!looping.current || !played) return;
+              const delay = Math.max(0, 4000 - (performance.now() - started));
+              waitTimer.current = window.setTimeout(() => {
+                waitTimer.current = null;
+                playAgain();
+              }, delay);
+            });
+          };
+          playAgain();
+        }}
       />
       <DialogTitle>Tu mensaje fue enviado con éxito</DialogTitle>
+      <DialogClose render={<Button type="button" className="rounded-full" />}>
+        Cerrar
+      </DialogClose>
     </div>
   );
 }
@@ -312,6 +344,23 @@ export function ListingHostContact({
                     {sending ? "Enviando…" : "Enviar"}
                   </Button>
                 </div>
+                <DesignPreviewOnly>
+                  <div className="space-y-2 rounded-2xl border border-dashed border-border p-3">
+                    <p className="text-xs leading-5 text-muted-foreground">
+                      Modo diseño. No se envía nada. Así podés ver estados que
+                      en la app real solo ocurren una vez.
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="rounded-full"
+                      onClick={() => setSent(true)}
+                    >
+                      Ver confirmación
+                    </Button>
+                  </div>
+                </DesignPreviewOnly>
               </form>
               </>
               )}

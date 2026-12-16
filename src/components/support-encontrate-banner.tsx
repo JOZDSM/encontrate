@@ -1,9 +1,30 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { BMAC_URL } from "@/lib/bmac";
 import { cn } from "@/lib/utils";
+
+const SupportBannerOffsetContext = createContext(false);
+
+export function SupportBannerOffsetProvider({
+  visible,
+  children,
+}: {
+  visible: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <SupportBannerOffsetContext.Provider value={visible}>
+      {children}
+    </SupportBannerOffsetContext.Provider>
+  );
+}
+
+/** True while the support banner is on screen and the page must sit below it. */
+export function useSupportBannerOffset() {
+  return useContext(SupportBannerOffsetContext);
+}
 
 const STORAGE_KEY = "encontrate.bmacBannerDismissed";
 

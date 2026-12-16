@@ -42,6 +42,10 @@ export function getDesignPreviewSession(): Session {
       email: "design-preview@local.invalid",
       image: null,
       isAdmin: designPreviewAsAdmin(),
+      // No database profile exists for this session. These flags only let
+      // local preview open pages that require a complete, approved account.
+      isApproved: true,
+      whatsappNumber: "+59800000000",
       designPreview: true,
     },
     expires,

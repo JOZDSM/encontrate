@@ -73,7 +73,7 @@ export const MOCK_FEATURED_SERVICES: FeaturedService[] = [
     ],
     address: "Carrer de Provença, 234, 08036 Barcelona",
     websiteUrl: "https://example.com",
-    instagramUrl: "https://instagram.com",
+    instagramUrl: "https://www.instagram.com/pipol.coffee/?hl=en",
     posterUrl: IMG.pipolHero,
   },
   {
@@ -86,7 +86,7 @@ export const MOCK_FEATURED_SERVICES: FeaturedService[] = [
     locationLabel: "Gracia, Barcelona",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Dulce+Mar%C3%ADa+Gr%C3%A0cia+Barcelona",
-    instagramUrl: "https://www.instagram.com/",
+    instagramUrl: "https://www.instagram.com/dulce_maria_bcn/",
     posterUrl: IMG.dulceMariaHero,
   },
   {

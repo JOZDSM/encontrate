@@ -262,10 +262,10 @@ export function ServiceDetailPage({
         </div>
       </div>
 
-      <div className="relative z-10 pt-[552px] md:pt-0">
+      <div className="pointer-events-none relative z-10 pt-[552px] md:pointer-events-auto md:pt-0">
         <div className={HERO_INFO_TOP_SPACER} aria-hidden />
 
-        <div className={HOME_PAGE_GUTTER_CLASS}>
+        <div className={cn(HOME_PAGE_GUTTER_CLASS, "pointer-events-auto")}>
           <div className="hidden md:block">
             <ServiceHeroInfo
               service={service}

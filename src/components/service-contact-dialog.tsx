@@ -22,6 +22,7 @@ import {
   captureServiceContactOptionClicked,
   type ServiceContactSurface,
 } from "@/lib/service-contact-analytics";
+import { externalHref } from "@/lib/external-href";
 import { cn } from "@/lib/utils";
 
 function whatsappHref(raw: string): string {
@@ -86,7 +87,7 @@ export function ServiceContactDialog({
       ? {
           key: "instagram" as const,
           label: instagramHandle || "Instagram",
-          href: instagramUrl,
+          href: externalHref(instagramUrl),
           icon: Instagram,
         }
       : null,
@@ -94,7 +95,7 @@ export function ServiceContactDialog({
       ? {
           key: "website" as const,
           label: "Sitio web",
-          href: websiteUrl,
+          href: externalHref(websiteUrl),
           icon: Globe,
         }
       : null,

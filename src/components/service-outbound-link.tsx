@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { ServiceContactOption } from "@/lib/catalogue-analytics";
 import { captureServiceOutboundClicked } from "@/lib/catalogue-analytics";
+import { externalHref } from "@/lib/external-href";
 import { cn } from "@/lib/utils";
 
 export function ServiceOutboundLink({
@@ -30,7 +31,7 @@ export function ServiceOutboundLink({
 }) {
   return (
     <a
-      href={href}
+      href={externalHref(href)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}

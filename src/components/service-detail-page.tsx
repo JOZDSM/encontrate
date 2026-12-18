@@ -277,30 +277,9 @@ export function ServiceDetailPage({
           <div className="mt-0 flex flex-col pb-12 md:mt-[112px] md:pb-16">
             <section className="space-y-3">
               <h2 className="text-xl font-semibold">Descripción</h2>
-              <div className="flex flex-col gap-8 md:flex-row md:items-start">
-                <p className="max-w-2xl whitespace-pre-line text-base leading-relaxed text-white/85">
-                  {service.description}
-                </p>
-                <aside className="flex shrink-0 flex-col items-start gap-3 md:pl-6">
-                  <ServiceContactDialog
-                    {...contactProps}
-                    surface="description"
-                    triggerClassName="h-auto gap-2 rounded-none bg-transparent p-0 text-base font-medium text-white shadow-none hover:bg-transparent hover:text-white/80"
-                  />
-                  {service.instagramUrl ? (
-                    <ServiceOutboundLink
-                      href={service.instagramUrl}
-                      option="instagram"
-                      catalogueSurface="description"
-                      className="inline-flex items-center gap-2 text-base font-medium text-white hover:text-white/80"
-                      {...outboundBase}
-                    >
-                      <Instagram className="size-4" strokeWidth={2} aria-hidden />
-                      {service.instagramHandle || "Instagram"}
-                    </ServiceOutboundLink>
-                  ) : null}
-                </aside>
-              </div>
+              <p className="max-w-2xl whitespace-pre-line text-base leading-relaxed text-white/85">
+                {service.description}
+              </p>
             </section>
 
             {service.offeringItems.length > 0 ? (

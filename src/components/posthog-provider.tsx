@@ -5,6 +5,7 @@ import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { Session } from "next-auth";
+import { clearAnalyticsStorage } from "@/lib/cookie-consent";
 
 function getPosthogConfig() {
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
@@ -33,22 +34,26 @@ export function PosthogProvider({
     const cfg = getPosthogConfig();
     if (!cfg) return;
 
+    if (!posthog.__loaded) {
+      if (enabled === false) return;
+      posthog.init(cfg.key, {
+        api_host: cfg.host,
+        capture_pageview: false, // we capture manually on route changes (App Router)
+        capture_pageleave: true,
+        autocapture: true,
+        opt_out_persistence_by_default: true,
+      });
+    }
+
     if (enabled === false) {
-      if (posthog.__loaded) {
-        posthog.opt_out_capturing();
-      }
+      posthog.stopSessionRecording();
+      posthog.opt_out_capturing();
+      clearAnalyticsStorage();
       return;
     }
 
-    posthog.init(cfg.key, {
-      api_host: cfg.host,
-      capture_pageview: false, // we capture manually on route changes (App Router)
-      capture_pageleave: true,
-      autocapture: true,
-      disable_session_recording: true,
-      disable_surveys: true,
-    });
     posthog.opt_in_capturing();
+    posthog.startSessionRecording();
   }, [enabled]);
 
   useEffect(() => {

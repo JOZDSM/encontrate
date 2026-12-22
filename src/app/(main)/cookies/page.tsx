@@ -37,8 +37,9 @@ export default function CookiesPage() {
 
       <LegalSection title="3. Cookies de analítica">
         <p>
-          Solo se cargan si aceptás. Sirven para entender qué páginas y
-          búsquedas se usan. No las usamos para mostrarte publicidad.
+          Solo se cargan si aceptás. Sirven para entender qué páginas,
+          búsquedas y acciones se usan, y para ver cómo se recorre el sitio.
+          No las usamos para mostrarte publicidad.
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
@@ -47,8 +48,12 @@ export default function CookiesPage() {
           </li>
           <li>
             PostHog. Puede guardar un identificador en una cookie y en el
-            almacenamiento local para medir visitas, búsquedas y acciones. No
-            usamos la grabación de sesiones.
+            almacenamiento local. Si aceptás, también graba la sesión: el
+            contenido visible de la página, clics, desplazamiento, mapas de
+            calor, la dirección y el tiempo de las peticiones, y los registros
+            de consola. Los textos escritos en campos quedan enmascarados. Las
+            grabaciones se conservan 30 días. PostHog puede además mostrar
+            encuestas en el sitio.
           </li>
         </ul>
       </LegalSection>

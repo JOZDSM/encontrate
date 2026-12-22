@@ -95,10 +95,13 @@ export function CookieConsentProvider({
                 Cookies
               </h2>
               <p id="cookie-consent-text" className="text-sm text-muted-foreground">
-                Usamos cookies técnicas para que el sitio funcione. Las cookies
-                de analítica, de Google Analytics y PostHog, solo se activan si
-                las aceptás. Podés rechazarlas con la misma facilidad. Más
-                detalle en la{" "}
+                Usamos cookies técnicas para que el sitio funcione. Si aceptás
+                la analítica, Google Analytics y PostHog miden páginas,
+                búsquedas y clics. PostHog también puede grabar la sesión: lo
+                que ves en pantalla, el desplazamiento y los registros de
+                consola. Los textos que escribís en los campos quedan
+                enmascarados. Podés rechazar todo eso con la misma facilidad.
+                Más detalle en la{" "}
                 <Link href="/cookies" className="underline underline-offset-2">
                   política de cookies
                 </Link>
@@ -115,8 +118,10 @@ export function CookieConsentProvider({
                   onChange={(event) => setAnalyticsDraft(event.target.checked)}
                 />
                 <span>
-                  Analítica. Nos ayuda a entender el uso del sitio. No es
-                  necesaria para navegar ni para iniciar sesión.
+                  Analítica y grabación de sesión. Incluye páginas, búsquedas,
+                  clics, mapas de calor, encuestas de PostHog y una grabación
+                  de lo que ves. Los campos de texto se enmascaran. No hace
+                  falta para navegar ni para iniciar sesión.
                 </span>
               </label>
             ) : null}

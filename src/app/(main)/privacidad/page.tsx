@@ -49,8 +49,12 @@ export default function PrivacidadPage() {
             visitadas y cookies de sesión.
           </li>
           <li>
-            Datos de uso, solo si aceptás la analítica: páginas, búsquedas y
-            acciones en el catálogo o en los anuncios.
+            Datos de uso, solo si aceptás la analítica: páginas, búsquedas,
+            clics, mapas de calor y, en PostHog, una grabación de la sesión
+            con el contenido visible de la pantalla, el desplazamiento y los
+            registros de consola del navegador. Los valores escritos en los
+            campos del formulario se enmascaran antes de salir del navegador.
+            PostHog también puede mostrar encuestas dentro del sitio.
           </li>
         </ul>
       </LegalSection>
@@ -70,8 +74,8 @@ export default function PrivacidadPage() {
             servicio, su ejecución.
           </li>
           <li>
-            Analítica del sitio. Base: tu consentimiento, que podés retirar en
-            cualquier momento desde{" "}
+            Analítica del sitio, incluida la grabación de sesiones. Base: tu
+            consentimiento, que podés retirar en cualquier momento desde{" "}
             <Link href="/cookies" className="underline underline-offset-2">
               Cookies
             </Link>
@@ -96,8 +100,10 @@ export default function PrivacidadPage() {
           <li>Google, si elegís entrar con Google.</li>
           <li>
             Google Analytics y PostHog, solo si aceptás las cookies de
-            analítica. Usamos PostHog para medir páginas, búsquedas y acciones.
-            No grabamos la sesión ni el contenido de la pantalla.
+            analítica. PostHog mide páginas, búsquedas y acciones, puede
+            mostrar encuestas y mapas de calor, y graba la sesión. Las
+            grabaciones se conservan 30 días. Los campos de texto se
+            enmascaran.
           </li>
           <li>
             Otros usuarios, únicamente los datos que hacen falta para la
@@ -130,7 +136,8 @@ export default function PrivacidadPage() {
           mensajes y anuncios se conservan mientras estén publicados o sean
           necesarios para la conversación y la seguridad del servicio. La
           analítica se conserva según la configuración de cada herramienta y
-          solo mientras el consentimiento siga vigente.
+          solo mientras el consentimiento siga vigente. Las grabaciones de
+          sesión de PostHog se conservan 30 días.
         </p>
       </LegalSection>
 

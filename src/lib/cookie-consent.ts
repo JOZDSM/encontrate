@@ -2,9 +2,13 @@ export const COOKIE_CONSENT_KEY = "encontrate.cookieConsent";
 export const COOKIE_CONSENT_EVENT = "encontrate:cookie-consent";
 export const COOKIE_PREFERENCES_EVENT = "encontrate:cookie-preferences";
 
+/** Bump when the accepted purposes change, so an older choice is asked again. */
+export const COOKIE_CONSENT_VERSION = 2;
+
 export type CookieConsent = {
   analytics: boolean;
   decidedAt: string;
+  version: number;
 };
 
 export function readCookieConsent(): CookieConsent | null {
@@ -14,14 +18,23 @@ export function readCookieConsent(): CookieConsent | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<CookieConsent>;
     if (typeof parsed.analytics !== "boolean" || !parsed.decidedAt) return null;
-    return { analytics: parsed.analytics, decidedAt: parsed.decidedAt };
+    if (parsed.version !== COOKIE_CONSENT_VERSION) return null;
+    return {
+      analytics: parsed.analytics,
+      decidedAt: parsed.decidedAt,
+      version: parsed.version,
+    };
   } catch {
     return null;
   }
 }
 
 export function writeCookieConsent(analytics: boolean): CookieConsent {
-  const consent = { analytics, decidedAt: new Date().toISOString() };
+  const consent = {
+    analytics,
+    decidedAt: new Date().toISOString(),
+    version: COOKIE_CONSENT_VERSION,
+  };
   window.localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(consent));
   window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
   return consent;

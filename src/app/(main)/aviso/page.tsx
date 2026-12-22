@@ -350,9 +350,10 @@ export default function AvisoPage() {
             <h2 className="text-base font-semibold">9. Cookies</h2>
             <p>
               El Sitio usa cookies técnicas necesarias para el funcionamiento,
-              como la sesión. Las cookies de analítica solo se activan si las
-              aceptás. Podés aceptarlas, rechazarlas o cambiar la elección más
-              tarde. El detalle está en la{" "}
+              como la sesión. Las cookies de analítica, que incluyen la
+              medición de uso y la grabación de sesiones de PostHog, solo se
+              activan si las aceptás. Podés aceptarlas, rechazarlas o cambiar
+              la elección más tarde. El detalle está en la{" "}
               <Link href="/cookies" className="underline underline-offset-2">
                 política de cookies
               </Link>

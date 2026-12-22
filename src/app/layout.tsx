@@ -45,19 +45,19 @@ export const metadata: Metadata = {
     template: "%s · Encontrate",
   },
   description:
-    "Coordina estancias en habitaciones en Barcelona: anuncios, solicitudes y mensajes. Sin pagos en la plataforma.",
+    "Encontrate genera encuentros de confianza entre personas. Buscá lo que precisás, cerca de donde estás y cuando lo precisás.",
   openGraph: {
     type: "website",
     locale: "es_ES",
     siteName: "Encontrate",
     title: "Encontrate",
     description:
-      "Coordina estancias en habitaciones en Barcelona: anuncios, solicitudes y mensajes. Sin pagos en la plataforma.",
+      "Encontrate genera encuentros de confianza entre personas. Buscá lo que precisás, cerca de donde estás y cuando lo precisás.",
     images: [
       {
-        url: "/open-graph-image-2026.png",
-        width: 1201,
-        height: 631,
+        url: "/open-graph-image-12-2026.png",
+        width: 2752,
+        height: 1536,
         alt: "Encontrate",
       },
     ],
@@ -66,8 +66,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Encontrate",
     description:
-      "Coordina estancias en habitaciones en Barcelona: anuncios, solicitudes y mensajes. Sin pagos en la plataforma.",
-    images: ["/open-graph-image-2026.png"],
+      "Encontrate genera encuentros de confianza entre personas. Buscá lo que precisás, cerca de donde estás y cuando lo precisás.",
+    images: ["/open-graph-image-12-2026.png"],
   },
 };
 

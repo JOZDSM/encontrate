@@ -258,6 +258,30 @@ export function CatalogSearchOverlay({
         >
           Aviso legal
         </Link>
+        {" · "}
+        <Link
+          href="/privacidad"
+          onClick={onClose}
+          className="underline underline-offset-2 hover:text-white/80"
+        >
+          Privacidad
+        </Link>
+        {" · "}
+        <Link
+          href="/cookies"
+          onClick={onClose}
+          className="underline underline-offset-2 hover:text-white/80"
+        >
+          Cookies
+        </Link>
+        {" · "}
+        <Link
+          href="/accesibilidad"
+          onClick={onClose}
+          className="underline underline-offset-2 hover:text-white/80"
+        >
+          Accesibilidad
+        </Link>
       </p>
     </div>,
     document.body,

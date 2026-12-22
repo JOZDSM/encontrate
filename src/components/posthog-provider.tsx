@@ -30,16 +30,25 @@ export function PosthogProvider({
   const rolesLoadedFor = useRef<string | null>(null);
 
   useEffect(() => {
-    if (enabled === false) return;
     const cfg = getPosthogConfig();
     if (!cfg) return;
+
+    if (enabled === false) {
+      if (posthog.__loaded) {
+        posthog.opt_out_capturing();
+      }
+      return;
+    }
 
     posthog.init(cfg.key, {
       api_host: cfg.host,
       capture_pageview: false, // we capture manually on route changes (App Router)
       capture_pageleave: true,
       autocapture: true,
+      disable_session_recording: true,
+      disable_surveys: true,
     });
+    posthog.opt_in_capturing();
   }, [enabled]);
 
   useEffect(() => {

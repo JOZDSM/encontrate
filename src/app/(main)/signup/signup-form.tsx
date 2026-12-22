@@ -117,6 +117,16 @@ export function SignupForm() {
             privacidad y establecer el vínculo anfitrión/huesped por fuera,
             también es válido 😉.
           </p>
+          <p className="text-sm leading-5 text-muted-foreground">
+            Al crear la cuenta tratamos tus datos según la{" "}
+            <Link
+              href="/privacidad"
+              className="underline underline-offset-2"
+            >
+              política de privacidad
+            </Link>
+            .
+          </p>
         </div>
 
         <div className="px-6">

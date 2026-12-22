@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { sendContactMessageAction } from "@/app/actions/contact";
 import { Button } from "@/components/ui/button";
@@ -65,6 +66,13 @@ export function ContactForm() {
       >
         {loading ? "Enviando…" : "Enviar mensaje"}
       </Button>
+      <p className="text-sm text-muted-foreground">
+        Usamos este mensaje para responderte, según la{" "}
+        <Link href="/privacidad" className="underline underline-offset-2">
+          política de privacidad
+        </Link>
+        .
+      </p>
     </form>
   );
 }

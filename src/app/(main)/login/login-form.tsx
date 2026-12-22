@@ -66,6 +66,13 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
             Podés iniciar sesión recibiendo un link en tu email, o, más rápido,
             continuando con Google.
           </p>
+          <p className="text-sm leading-5 text-muted-foreground">
+            Usamos tu email para darte acceso. Más información en la{" "}
+            <Link href="/privacidad" className="underline underline-offset-2">
+              política de privacidad
+            </Link>
+            .
+          </p>
         </div>
 
         <div className="px-6">

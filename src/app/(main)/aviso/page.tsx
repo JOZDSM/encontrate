@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { ServiceHeroMobileBackButton } from "@/components/service-hero-mobile-controls";
 import { Card, CardContent } from "@/components/ui/card";
 import { HOME_PAGE_GUTTER_CLASS } from "@/lib/home-catalog-layout";
+import { LEGAL_UPDATED, legalEntity, legalIdentityIncomplete } from "@/lib/legal-entity";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -31,8 +32,15 @@ export default function AvisoPage() {
           <header className="space-y-2">
             <h1 className="text-2xl font-semibold tracking-tight">Aviso legal</h1>
             <p className="text-muted-foreground">
-              Última actualización: 16 de julio de 2026
+              Última actualización: {LEGAL_UPDATED}
             </p>
+            {legalIdentityIncomplete() ? (
+              <p className="rounded-xl border border-border bg-muted/40 p-3 text-muted-foreground">
+                Faltan los datos identificativos del titular. Hay que
+                completarlos en la configuración legal del sitio antes de
+                publicar este aviso como texto definitivo.
+              </p>
+            ) : null}
           </header>
 
           <section className="space-y-3">
@@ -46,14 +54,16 @@ export default function AvisoPage() {
             </p>
             <ul className="list-disc space-y-1 pl-5">
               <li>
-                <strong>Titular:</strong> [NOMBRE Y APELLIDOS o RAZÓN SOCIAL]
+                <strong>Titular:</strong> {legalEntity.name}
               </li>
               <li>
-                <strong>NIF / CIF:</strong> [NIF o CIF]
+                <strong>NIF / CIF:</strong> {legalEntity.taxId}
               </li>
               <li>
-                <strong>Domicilio:</strong> [dirección completa, código postal,
-                localidad, provincia, España]
+                <strong>Domicilio:</strong> {legalEntity.address}
+              </li>
+              <li>
+                <strong>Registro:</strong> {legalEntity.registry}
               </li>
               <li>
                 <strong>Correo de contacto:</strong>{" "}
@@ -327,26 +337,54 @@ export default function AvisoPage() {
               </li>
             </ul>
             <p>
-              Si se publica una política de privacidad o de cookies específica,
-              esta prevalecerá en lo que regule de forma más detallada.
+              El detalle está en la{" "}
+              <Link href="/privacidad" className="underline underline-offset-2">
+                política de privacidad
+              </Link>
+              . Si hay diferencia, prevalece esa política en lo que regule de
+              forma más específica.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-base font-semibold">9. Cookies</h2>
             <p>
-              El Sitio puede utilizar cookies técnicas necesarias para el
-              funcionamiento (por ejemplo, sesión) y, en su caso, cookies
-              analíticas o de terceros. Cuando la normativa lo exija, se
-              solicitará el consentimiento previo para cookies no esenciales y
-              se informará de forma específica en el banner o política de
-              cookies correspondiente.
+              El Sitio usa cookies técnicas necesarias para el funcionamiento,
+              como la sesión. Las cookies de analítica solo se activan si las
+              aceptás. Podés aceptarlas, rechazarlas o cambiar la elección más
+              tarde. El detalle está en la{" "}
+              <Link href="/cookies" className="underline underline-offset-2">
+                política de cookies
+              </Link>
+              .
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-base font-semibold">
-              10. Modificaciones
+              10. Contenidos ilícitos
+            </h2>
+            <p>
+              El punto de contacto para usuarios y para autoridades es{" "}
+              <a
+                href="mailto:hola@encontrate.es"
+                className="underline underline-offset-2"
+              >
+                hola@encontrate.es
+              </a>
+              . Se puede escribir en español, sin necesidad de tener una
+              cuenta. Si ves en el Sitio un anuncio, mensaje, foto u otro
+              contenido que consideres ilícito, indicá la dirección de la
+              página y el motivo. Revisaremos el aviso y, si corresponde,
+              retiraremos el contenido o limitaremos la cuenta. Cuando la ley
+              lo exija, informaremos a quien lo publicó de la medida
+              adoptada.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-base font-semibold">
+              11. Modificaciones
             </h2>
             <p>
               El titular podrá modificar este aviso legal para adaptarlo a
@@ -360,7 +398,7 @@ export default function AvisoPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-semibold">
-              11. Legislación aplicable y jurisdicción
+              12. Legislación aplicable y jurisdicción
             </h2>
             <p>
               Este aviso legal se rige por la legislación española. Para

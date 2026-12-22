@@ -5,7 +5,9 @@
 export const RESERVED_TOP_LEVEL_SEGMENTS = new Set([
   "admin",
   "api",
+  "accesibilidad",
   "aviso",
+  "cookies",
   "confirmar-cambio-email",
   "contacto",
   "dashboard",
@@ -18,6 +20,7 @@ export const RESERVED_TOP_LEVEL_SEGMENTS = new Set([
   "mis-cosas",
   "onboarding",
   "pending",
+  "privacidad",
   "signals",
   "signup",
 ]);

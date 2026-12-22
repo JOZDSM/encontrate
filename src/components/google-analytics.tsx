@@ -22,6 +22,15 @@ export function GoogleAnalytics({ enabled = true }: { enabled?: boolean }) {
     gaPageview(url);
   }, [pathname, searchParams, enabled, measurementId, ready]);
 
+  useEffect(() => {
+    if (!measurementId || typeof window === "undefined") return;
+    const gtag = window.gtag;
+    if (typeof gtag !== "function") return;
+    gtag("consent", "update", {
+      analytics_storage: enabled ? "granted" : "denied",
+    });
+  }, [enabled, measurementId]);
+
   if (!enabled || !measurementId) return null;
 
   return (

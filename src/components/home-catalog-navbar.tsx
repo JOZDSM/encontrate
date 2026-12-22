@@ -5,7 +5,6 @@ import { Menu } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { signOutAction } from "@/app/actions/auth";
 import { CatalogSearchBar } from "@/components/catalog-search-bar";
 import { useCatalogSearch } from "@/components/catalog-search-provider";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { EncontrateLockup } from "@/components/encontrate-lockup";
+import { SignOutButton } from "@/components/sign-out-button";
 import { HOME_PAGE_GUTTER_CLASS } from "@/lib/home-catalog-layout";
 import { cn } from "@/lib/utils";
 
@@ -123,16 +123,11 @@ export function HomeCatalogNavbar({ onSearchFocus }: Props) {
                 >
                   <Link href="/mis-cosas">Mis cosas</Link>
                 </Button>
-                <form action={signOutAction} className="shrink-0">
-                  <Button
-                    type="submit"
-                    size="default"
-                    variant="outline"
-                    className="rounded-full border-primary-foreground/35 bg-transparent text-primary-foreground shadow-xs hover:bg-primary-foreground/10 dark:border-foreground/35 dark:text-foreground dark:hover:bg-foreground/10"
-                  >
-                    Cerrar sesión
-                  </Button>
-                </form>
+                <SignOutButton
+                  size="default"
+                  variant="outline"
+                  className="shrink-0 rounded-full border-primary-foreground/35 bg-transparent text-primary-foreground shadow-xs hover:bg-primary-foreground/10 dark:border-foreground/35 dark:text-foreground dark:hover:bg-foreground/10"
+                />
               </>
             ) : (
               <Button
@@ -225,11 +220,7 @@ export function HomeCatalogNavbar({ onSearchFocus }: Props) {
                 Contacto
               </Link>
               {showPanel && !designPreview ? (
-                <form action={signOutAction} className="pt-1">
-                  <Button type="submit" variant="outline" className="w-full">
-                    Cerrar sesión
-                  </Button>
-                </form>
+                <SignOutButton variant="outline" className="mt-1 w-full" />
               ) : null}
             </nav>
           </div>

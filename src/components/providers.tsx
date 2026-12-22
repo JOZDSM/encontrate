@@ -21,6 +21,7 @@ export function Providers({
 
   return (
     <SessionProvider
+      key={session?.user?.id ?? "signed-out"}
       session={session ?? undefined}
       refetchOnWindowFocus={!designPreview}
       refetchInterval={designPreview ? 0 : undefined}

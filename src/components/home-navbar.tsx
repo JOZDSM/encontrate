@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { Bell, Menu } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useState } from "react";
-import { signOutAction } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -14,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { EncontrateLockup } from "@/components/encontrate-lockup";
+import { SignOutButton } from "@/components/sign-out-button";
 import { HOME_PAGE_GUTTER_CLASS } from "@/lib/home-catalog-layout";
 import { usesPlainSiteBackground } from "@/lib/listing-route";
 import { cn } from "@/lib/utils";
@@ -163,16 +163,11 @@ export function HomeNavbar({ topOffset = "none" }: { topOffset?: TopOffset } = {
                     Modo diseño (local)
                   </span>
                 ) : (
-                  <form action={signOutAction}>
-                    <Button
-                      type="submit"
-                      size="default"
-                      variant="outline"
-                      className="rounded-full border-primary-foreground/35 bg-transparent text-primary-foreground shadow-xs hover:bg-primary-foreground/10 dark:border-foreground/35 dark:text-foreground dark:hover:bg-foreground/10"
-                    >
-                      Cerrar sesión
-                    </Button>
-                  </form>
+                  <SignOutButton
+                    size="default"
+                    variant="outline"
+                    className="rounded-full border-primary-foreground/35 bg-transparent text-primary-foreground shadow-xs hover:bg-primary-foreground/10 dark:border-foreground/35 dark:text-foreground dark:hover:bg-foreground/10"
+                  />
                 )
               ) : null}
 
@@ -280,11 +275,7 @@ export function HomeNavbar({ topOffset = "none" }: { topOffset?: TopOffset } = {
                   Modo diseño local — sin sesión real.
                 </p>
               ) : (
-                <form action={signOutAction} className="pt-1">
-                  <Button type="submit" variant="outline" className="w-full">
-                    Cerrar sesión
-                  </Button>
-                </form>
+                <SignOutButton variant="outline" className="mt-1 w-full" />
               )
             ) : null}
           </nav>

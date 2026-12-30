@@ -55,9 +55,10 @@ export const metadata: Metadata = {
       "Encontrate genera encuentros de confianza entre personas. Buscá lo que precisás, cerca de donde estás y cuando lo precisás.",
     images: [
       {
-        url: "/open-graph-image-12-2026.png",
-        width: 2752,
-        height: 1536,
+        // WhatsApp requires og:image to be under 600KB.
+        url: "/open-graph-image-12-2026.jpg",
+        width: 1200,
+        height: 630,
         alt: "Encontrate",
       },
     ],
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     title: "Encontrate",
     description:
       "Encontrate genera encuentros de confianza entre personas. Buscá lo que precisás, cerca de donde estás y cuando lo precisás.",
-    images: ["/open-graph-image-12-2026.png"],
+    images: ["/open-graph-image-12-2026.jpg"],
   },
 };
 
